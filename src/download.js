@@ -12,26 +12,26 @@ export async function handleDownload(interaction) {
   const cfg = getGuild(interaction.guildId).download;
 
   if (!cfg.roleId) {
-    return interaction.reply({ content: '⚠️ Es wurde noch keine Rolle für /download festgelegt.', ...EPHEMERAL });
+    return interaction.reply({ content: 'No role has been set for /download yet.', ...EPHEMERAL });
   }
   if (!memberHasRole(interaction.member, cfg.roleId)) {
-    return interaction.reply({ content: `❌ Du brauchst die Rolle <@&${cfg.roleId}>, um /download zu nutzen.`, ...EPHEMERAL });
+    return interaction.reply({ content: `You need the <@&${cfg.roleId}> role to use /download.`, ...EPHEMERAL });
   }
   if (!cfg.fileName) {
-    return interaction.reply({ content: '⚠️ Es ist noch keine Datei hinterlegt.', ...EPHEMERAL });
+    return interaction.reply({ content: 'No file has been uploaded yet.', ...EPHEMERAL });
   }
 
   await interaction.deferReply(EPHEMERAL);
 
   const data = await loadDownloadFile(cfg);
   if (!data) {
-    return interaction.editReply({ content: '⚠️ Die hinterlegte Datei wurde nicht gefunden. Ein Admin muss sie mit /admindownload neu hochladen.' });
+    return interaction.editReply({ content: 'The file could not be found. An admin needs to upload it again with /admindownload.' });
   }
 
   let dmSent = true;
   try {
     await interaction.user.send({
-      content: `📦 Dein Download von **${interaction.guild.name}**:`,
+      content: `Your download from **${interaction.guild.name}**:`,
       files: [new AttachmentBuilder(data, { name: cfg.fileName })],
     });
   } catch {
@@ -40,8 +40,8 @@ export async function handleDownload(interaction) {
 
   await interaction.editReply({
     content: dmSent
-      ? '📦 Hier ist deine Datei. Eine Kopie liegt auch in deinen DMs.'
-      : '📦 Hier ist deine Datei. Per DM konnte ich sie nicht schicken, deine DMs sind vermutlich geschlossen.',
+      ? 'Here is your file. A copy has also been sent to your DMs.'
+      : 'Here is your file. I couldn't send it via DM, your DMs are probably closed.',
     files: [new AttachmentBuilder(data, { name: cfg.fileName })],
   });
 }
