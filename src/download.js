@@ -41,7 +41,7 @@ export async function handleDownload(interaction) {
   await interaction.editReply({
     content: dmSent
       ? 'Here is your file. A copy has also been sent to your DMs.'
-      : 'Here is your file. I couldn't send it via DM, your DMs are probably closed.',
+      : 'Here is your file. I could not send it via DM, your DMs are probably closed.',
     files: [new AttachmentBuilder(data, { name: cfg.fileName })],
   });
 }
